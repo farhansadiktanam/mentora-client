@@ -7,28 +7,23 @@ import { headers } from "next/headers";
 import CancelEnrollButton from "@/components/CancelEnrollButton";
 
 export default async function DashboardPage() {
-  // const { token } = await auth.api.getToken({
-  //     headers: await headers()
-  // })
+  const { token } = await auth.api.getToken({
+    headers: await headers(),
+  });
 
-  // const session = await auth.api.getSession({
-  //     headers: await headers()
-  // })
-  // // console.log(session);
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+  console.log(session);
 
-  // if (!session?.user || !token) {
-  //     redirect("/login")
-  // }
-
-  // const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/enrollments/${session?.user?.id}`, {
-  //     headers: {
-  //         Authorization: `Bearer ${token}`
-  //     },
-  //     cache: "no-store"
-  // })
-  // const enrollments = await res.json() || [];
-
-  // console.log(enrollments);
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/enrollments/${session?.user?.id}`,
+    {
+      headers: { authorization: `Bearer ${token}` },
+    },
+  );
+  const enrollments = await res.json();
+  console.log(enrollments);
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
@@ -41,6 +36,7 @@ export default async function DashboardPage() {
               alt="profile"
               width={96}
               height={96}
+              unoptimized
               className="w-24 h-24 rounded-full"
             />
 
@@ -63,38 +59,37 @@ export default async function DashboardPage() {
             </div>
           ) : (
             <div className="space-y-4">
-              {/* {enrollments?.map((enrollment) => (
-                                <div
-                                    key={enrollment?._id}
-                                    className="flex gap-4 p-4 bg-white border rounded-xl"
-                                >
-                                    <Image
-                                        src={enrollment?.thumbnail}
-                                        alt="course"
-                                        width={120}
-                                        height={90}
-                                        className="rounded-lg"
-                                    />
+              {enrollments?.map((enrollment) => (
+                <div
+                  key={enrollment?._id}
+                  className="flex gap-4 p-4 bg-white border rounded-xl"
+                >
+                  <Image
+                    src={enrollment?.thumbnail}
+                    alt="course"
+                    width={120}
+                    height={90}
+                    className="rounded-lg"
+                  />
 
-                                    <div className="flex flex-col grow justify-between">
-                                        <div>
-                                            <h3 className="font-bold">{enrollment?.courseTitle}</h3>
-                                            <p className="text-sm text-slate-500">{new Date(enrollment?.enrolledAt).toDateString()}</p>
-                                        </div>
+                  <div className="flex flex-col grow justify-between">
+                    <div>
+                      <h3 className="font-bold">{enrollment?.courseTitle}</h3>
+                      <p className="text-sm text-slate-500">
+                        {new Date(enrollment?.enrolledAt).toDateString()}
+                      </p>
+                    </div>
 
-                                        <div className="flex justify-between items-center">
-                                            <Chip
-                                                color="success"
-                                                size="sm"
-                                            >
-                                                Active
-                                            </Chip>
+                    <div className="flex justify-between items-center">
+                      <Chip color="success" size="sm">
+                        Active
+                      </Chip>
 
-                                            <CancelEnrollButton />
-                                        </div>
-                                    </div>
-                                </div>
-                            ))} */}
+                      <CancelEnrollButton />
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -102,15 +97,3 @@ export default async function DashboardPage() {
     </div>
   );
 }
-
-const NotFound = () => {
-  return (
-    <div className="p-12 text-center bg-slate-50 border rounded-2xl">
-      <p className="mb-4">No courses yet</p>
-
-      <Link href="/courses">
-        <Button>Browse Courses</Button>
-      </Link>
-    </div>
-  );
-};

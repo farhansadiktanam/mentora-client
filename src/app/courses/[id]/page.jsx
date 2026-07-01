@@ -1,3 +1,4 @@
+import EnrollmentButton from "@/components/EnrollmentButton";
 import { auth } from "@/lib/auth";
 import { Chip } from "@heroui/react";
 import { describe } from "better-auth";
@@ -25,6 +26,7 @@ export default async function CourseDetails({ params }) {
   const {
     _id,
     title,
+    enrollCount,
     thumbnail,
     category,
     description,
@@ -37,7 +39,7 @@ export default async function CourseDetails({ params }) {
     { icon: Clock, label: duration || "12h 30m" },
     { icon: BarChart, label: title || "Beginner" },
     { icon: BookOpen, label: `${course.totalLessons || 24} Lessons` },
-    { icon: Users, label: `${course.enrollmentCount || 0} Students` },
+    { icon: Users, label: `${course.enrollCount || 0} Students` },
   ];
   return (
     <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
@@ -129,6 +131,7 @@ export default async function CourseDetails({ params }) {
                 ))}
               </ul>
             </div>
+            <EnrollmentButton course={course} />
             <p className="text-center text-xs text-slate-500 font-bold">
               30-Day Money-Back Guarantee • Secure Payment
             </p>

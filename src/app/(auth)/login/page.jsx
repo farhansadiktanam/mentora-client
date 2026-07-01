@@ -8,6 +8,7 @@ import { Mail, Lock, ArrowRight } from "lucide-react";
 
 import Image from "next/image";
 import { authClient, signIn } from "@/lib/auth-client";
+import toast from "react-hot-toast";
 
 export default function Login() {
   const handleLogin = async (e) => {

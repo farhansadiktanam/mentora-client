@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Search } from "lucide-react";
@@ -7,27 +6,30 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 const SearchBar = () => {
-  const [search, setSearch] = useState();
+  const [search, setSearch] = useState("");
   const router = useRouter();
   const searchParams = useSearchParams();
-  // console.log(searchParams);
 
   const handleSearch = () => {
-    const params = new URLSearchParams(searchParams.toString())
-    // ?filter= ?searchTerm=node
+    const params = new URLSearchParams(searchParams.toString());
+
     if (search) {
-      params.set("searchTerm", search)
+      params.set("search", search); // ✅ matches your Express route's ?search=
     } else {
-      params.delete("searchTerm")
+      params.delete("search");
     }
-    router.push(`/courses?${params.toString()}`)
 
+    router.push(`/courses?${params.toString()}`);
+  };
 
-  }
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
 
   return (
     <div className="relative flex items-center bg-white border border-slate-200 rounded-2xl shadow-sm focus-within:ring-4 focus-within:ring-blue-600/10 focus-within:border-blue-600 transition-all overflow-hidden">
-
       <div className="pl-5 text-slate-400">
         <Search className="w-5 h-5" />
       </div>
@@ -42,8 +44,8 @@ const SearchBar = () => {
 
       <button
         onClick={handleSearch}
+        onKeyDown={handleKeyDown}
         className="h-10 px-6 mr-2 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors"
-
       >
         Search
       </button>
